@@ -73,6 +73,15 @@ describe("running application", () => {
     expect(await response.json()).toMatchObject({ total: 240000 });
   });
 
+  test("ignores discontinued products in a saved cart", async () => {
+    const response = await fetch(`${base}/api/cart?saved=1`);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      lines: [{ productId: 1, name: "Книга об архитектуре", quantity: 1, subtotal: 240000 }],
+      total: 240000,
+    });
+  });
+
   test("records actual SDK exceptions and successful traffic independently", async () => {
     const response = await fetch(`${base}/__test__/error`, {
       headers: { "x-run-id": "capture-test" },
